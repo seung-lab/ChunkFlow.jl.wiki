@@ -1,4 +1,8 @@
 - [x] logging
 - [ ] move file edge for moving files to destination
+- [ ] network IO
 - [x] BigArray for producing chunk and tasks in a large dataset (out-of-core).
+- [ ] bigarray based on multiple hdf5 files 
+- [ ] bigarray based on google subvolume system
+- [ ] bigarray based on (multiple) Keller Lab Block format, support multiple-thread reading/writing
 - [ ] multi-thread IO of AlignedBigArray
