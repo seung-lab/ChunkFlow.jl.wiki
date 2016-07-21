@@ -1,9 +1,8 @@
 - [x] logging
 - [ ] move file edge for moving files to destination
-- [ ] network IO
-- [ ] use Image to replace chunk, record the origin in "properties"
+- [ ] znn network IO for znni. could build real interface for znni.
 - [x] BigArray for producing chunk and tasks in a large dataset (out-of-core).
-- [ ] bigarray based on multiple hdf5 files 
+- [x] bigarray based on multiple hdf5 files 
 - [ ] bigarray based on google subvolume system
 - [ ] bigarray based on (multiple) Keller Lab Block format, support multiple-thread reading/writing
 - [ ] multi-thread IO of AlignedBigArray
