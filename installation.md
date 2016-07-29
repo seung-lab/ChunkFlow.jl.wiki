@@ -1,3 +1,4 @@
+## Installation Using Docker
 ### install nvidia-docker
 - [docker installation](https://docs.docker.com/engine/installation/linux/ubuntulinux/)
 - [nvidia docker ](https://github.com/NVIDIA/nvidia-docker/wiki/Installation)
@@ -8,8 +9,11 @@
     sudo pip install awscli
     aws configure
     aws ecr get-login
+    # run the output command with sudo to login docker to AWS
+    sudo docker pull 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.2.4
     
 
+## Install from scratch
 ### install julia
     sudo add-apt-repository ppa:staticfloat/juliareleases
     sudo add-apt-repository ppa:staticfloat/julia-deps
