@@ -12,6 +12,8 @@
     # run the output command with sudo to login docker to AWS
     sudo docker pull 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.2.4
     
+### hack into the docker image
+    sudo nvidia-docker run --net=host -i -t 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.2.4 bash
 
 ## Install From Scratch
 ### install julia
