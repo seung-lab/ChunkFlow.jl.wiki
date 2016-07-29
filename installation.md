@@ -1,3 +1,14 @@
+### install nvidia-docker
+[docker installation](https://docs.docker.com/engine/installation/linux/ubuntulinux/)
+[nvidia docker ](https://github.com/NVIDIA/nvidia-docker/wiki/Installation)
+
+### pull nvidia-docker image from AWS Container Registry
+    sudo apt-get install python-pip
+    sudo pip install awscli
+    aws configure
+    aws ecr get-login
+    
+
 ### install julia
     sudo add-apt-repository ppa:staticfloat/juliareleases
     sudo add-apt-repository ppa:staticfloat/julia-deps
