@@ -1,6 +1,7 @@
 ### install nvidia-docker
-[docker installation](https://docs.docker.com/engine/installation/linux/ubuntulinux/)
-[nvidia docker ](https://github.com/NVIDIA/nvidia-docker/wiki/Installation)
+- [docker installation](https://docs.docker.com/engine/installation/linux/ubuntulinux/)
+- [nvidia docker ](https://github.com/NVIDIA/nvidia-docker/wiki/Installation)
+- [nvidia docker deb package](https://github.com/NVIDIA/nvidia-docker/releases/download/v1.0.0-rc.3/nvidia-docker_1.0.0.rc.3-1_amd64.deb)
 
 ### pull nvidia-docker image from AWS Container Registry
     sudo apt-get install python-pip
