@@ -15,6 +15,10 @@
 ### hack into the docker image
     sudo nvidia-docker run --net=host -i -t 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.2.4 bash
 
+### pipeline
+    cd /opt/ChunkFlow.jl/src/
+    julia main.jl task.exp.json
+
 ## Install From Scratch
 ### install julia
     sudo add-apt-repository ppa:staticfloat/juliareleases
