@@ -1,5 +1,5 @@
 - [x] logging
-- [ ] move file edge for moving files to destination
+- [x] move file edge for moving files to destination
 - [ ] znn network IO for znni. could build real interface for znni.
 - [x] BigArray for producing chunk and tasks in a large dataset (out-of-core).
 - [x] bigarray based on multiple hdf5 files 
