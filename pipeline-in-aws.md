@@ -1,12 +1,12 @@
-## run docker in gpu instance
-
-mount the local instance storage
+## mount the local instance storage
 
     lsblk
     sudo mkfs.ext4 /dev/xvdb
     sudo mkfs.ext4 /dev/xvdc
     sudo mount /dev/xvdb /tmp
     sudo mount /dev/xvdc /mnt
+
+## run docker in gpu instance
 
 mount the instance storage to `/tmp`, which was mounted in `/mnt` in default.
 
