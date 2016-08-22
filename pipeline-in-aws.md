@@ -10,4 +10,4 @@
 
 mount the instance storage to `/tmp`, which was mounted in `/mnt` in default.
 
-    nvidia-docker run --net=host -i -t -v /mnt:/tmp 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.2.9 bash
+    docker run --net=host -i -t -v /tmp:/tmp -v /mnt:/mnt 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.2.9 bash
