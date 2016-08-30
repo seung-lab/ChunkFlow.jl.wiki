@@ -26,6 +26,15 @@
     sudo apt-get update
     sudo apt-get install julia
 
+### install julia packages in julia REPL
+    Pkg.add("EMIRT")
+    Pkg.checkout("EMIRT")
+    Pkg.add("Watershed")
+    Pkg.checkout("Watershed")
+    Pkg.add("JSON")
+    Pkg.add("HDF5")
+    Pkg.add("DataStructures")
+
 ### install ZNNi
     git clone https://github.com/seung-lab/ZNNi.git -b multiscale --depth 1
 
