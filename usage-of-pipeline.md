@@ -1,0 +1,39 @@
+## make docker login to AWS
+our docker image repo is in [AWS EC2 Container Service](https://console.aws.amazon.com/ecs/home?region=us-east-1#/repositories/chunkflow#images), so if your docker image was not downloaded, you need authorization from AWS.
+
+### Install AWSCLI
+    pip install awscli
+    aws configure
+put your ID and key, set region to be `us-east-1`
+
+### get login authorization
+    aws ecr get-login
+you'll get the command to make `docker` login to AWS, run it with `sudo`
+
+## Pipeline in local workstation
+
+    sudo nvidia-docker run --net=host -i -t -v /usr/people/jingpeng/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.3.1 bash
+
+## Pipeline in TitanX GPU server
+
+    sudo nvidia-docker run --net=host -i -t 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.3.1 bash
+
+## Pipeline in AWS instances
+### mount the local instance storage
+
+    lsblk
+    sudo mkfs.ext4 /dev/xvdb
+    sudo mkfs.ext4 /dev/xvdc
+    sudo mount /dev/xvdb /tmp
+    sudo mount /dev/xvdc /mnt
+
+### run docker in cpu instance
+should mount the `/usr/lib/` for omni
+    
+    docker run --net=host -i -t -v /tmp:/tmp -v /mnt:/mnt -v /usr/lib:/usr/lib 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.3.1 bash
+
+### run docker in gpu instance
+
+mount the instance storage to `/tmp`, which was mounted in `/mnt` in default.
+
+    docker run --net=host -i -t -v /tmp:/tmp -v /mnt:/mnt 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.3.1 bash
