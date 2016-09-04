@@ -1,8 +1,5 @@
+- [ ] refactor ChunkNet as main module, other code under this module. make main.jl and taskproducer.jl as `scripts`. similar with `EMIRT` package.
+- [ ] split `BigArray` as a separate package.
 - [x] logging
 - [x] move file edge for moving files to destination
-- [ ] znn network IO for znni. could build real interface for znni.
-- [x] BigArray for producing chunk and tasks in a large dataset (out-of-core).
-- [x] bigarray based on multiple hdf5 files 
-- [ ] bigarray based on google subvolume system
-- [ ] bigarray based on (multiple) Keller Lab Block format, support multiple-thread reading/writing
-- [ ] multi-thread IO of AlignedBigArray
+- [x] znn network IO for znni. could build real interface for znni.
