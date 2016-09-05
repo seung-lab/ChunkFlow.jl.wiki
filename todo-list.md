@@ -1,5 +1,5 @@
-- [ ] refactor ChunkNet as main module, other code under this module. make main.jl and taskproducer.jl as `scripts`. similar with `EMIRT` package.
-- [ ] split `BigArray` as a separate package.
+- [x] refactor ChunkNet as main module, other code under this module. make main.jl and taskproducer.jl as `scripts`. similar with `EMIRT` package.
+- [x] split `BigArray` as a separate package.
 - [x] logging
 - [x] move file edge for moving files to destination
 - [x] znn network IO for znni. could build real interface for znni.
