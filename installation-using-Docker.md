@@ -11,8 +11,18 @@ The TitanX servers uses Ubuntu 16.04 OS. The docker image lives in `/var/lib/doc
 - copy docker directory to /usr/local/docker
 - create symbolic link from `/var/lib/docker` to `/usr/local/docker`
 - restart docker service
+- sudo systemctl edit nvidia-docker. add following:
+```
+[Service]
+ExecStart=
+ExecStart=/usr/bin/nvidia-docker-plugin -s $SOCK_DIR -d /usr/local/nvidia-driver
+```
+- sudo hostname Seung-titan03
+- sudo systemctl restart docker nvidia-docker
 
 [the special treatment for Ubuntu 16.04](https://forums.docker.com/t/how-do-i-change-the-docker-image-installation-directory/1169/17)
+
+[nvidia docker issue](https://github.com/NVIDIA/nvidia-docker/issues/133)
 
     sudo systemctl stop docker
     sudo mv /var/lib/docker /usr/local/
