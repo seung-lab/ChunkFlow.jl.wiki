@@ -4,31 +4,7 @@
 - [nvidia docker ](https://github.com/NVIDIA/nvidia-docker/wiki/Installation)
 - [nvidia docker deb package](https://github.com/NVIDIA/nvidia-docker/releases/download/v1.0.0-rc.3/nvidia-docker_1.0.0.rc.3-1_amd64.deb)
 
-### Special setting for TitanX servers
-The TitanX servers uses Ubuntu 16.04 OS. The docker image lives in `/var/lib/docker`, but the `/var` partition is too small to fit in our docker images. The `/usr` is relatively large. So we need to change the image storage to `/usr`. 
 
-- stop docker service
-- copy docker directory to /usr/local/docker
-- create symbolic link from `/var/lib/docker` to `/usr/local/docker`
-- restart docker service
-- sudo systemctl edit nvidia-docker. add following:
-```
-[Service]
-ExecStart=
-ExecStart=/usr/bin/nvidia-docker-plugin -s $SOCK_DIR -d /usr/local/nvidia-driver
-```
-- sudo hostname Seung-titan03
-- sudo systemctl restart docker nvidia-docker
-
-[the special treatment for Ubuntu 16.04](https://forums.docker.com/t/how-do-i-change-the-docker-image-installation-directory/1169/17)
-
-[nvidia docker issue](https://github.com/NVIDIA/nvidia-docker/issues/133)
-
-    sudo systemctl stop docker
-    sudo mv /var/lib/docker /usr/local/
-    sudo ln -s /usr/local/docker /var/lib/docker
-    sudo systemctl start docker
-    systemctl status docker
 
 ### pull nvidia-docker image from AWS Container Registry
     sudo apt-get install python-pip
