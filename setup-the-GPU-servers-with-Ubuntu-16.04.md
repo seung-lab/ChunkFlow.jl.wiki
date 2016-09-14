@@ -1,12 +1,13 @@
-### Special setting for TitanX servers
+### Introduction
 The TitanX servers uses Ubuntu 16.04 OS. The docker image lives in `/var/lib/docker`, but the `/var` partition is too small to fit in our docker images. The `/usr` is relatively large. So we need to change the image storage to `/usr`. 
 
+### Plan
 - stop docker service
 - copy docker directory to /usr/local/docker
 - create symbolic link from `/var/lib/docker` to `/usr/local/docker`
 - restart docker service
 
-commands:
+### Operations
 
     sudo hostname Seung-titan03
     sudo systemctl restart docker nvidia-docker
