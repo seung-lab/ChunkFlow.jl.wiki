@@ -14,7 +14,7 @@ The TitanX servers uses Ubuntu 16.04 OS. The docker image lives in `/var/lib/doc
     sudo systemctl stop docker
     sudo mv /var/lib/docker /usr/local/
     sudo ln -s /usr/local/docker /var/lib/docker
-    sudo systemctl edit nvidia-docker. 
+    sudo systemctl edit nvidia-docker
 
 add following:
 ```
