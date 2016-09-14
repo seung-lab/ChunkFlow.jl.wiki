@@ -38,3 +38,4 @@ restart and check:
 
 [nvidia docker issue](https://github.com/NVIDIA/nvidia-docker/issues/133)
 
+[create volume permission error](https://github.com/NVIDIA/nvidia-docker/issues/148)
