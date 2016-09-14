@@ -19,7 +19,7 @@ add following:
 ```
 [Service]
 ExecStart=
-ExecStart=/usr/bin/nvidia-docker-plugin -s $SOCK_DIR -d /usr/local/nvidia-driver
+ExecStart=/usr/bin/nvidia-docker-plugin -s $SOCK_DIR -d /usr/local/nvidia-docker-test
 ```
 
 continue commands:
