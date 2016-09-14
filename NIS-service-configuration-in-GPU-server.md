@@ -2,6 +2,8 @@
 
 [manual for ubuntu16.04](https://www.server-world.info/en/note?os=Ubuntu_16.04&p=nis)
 
+
+## Fix an issue
 this will run with some error:
 ```
 Running /var/yp/Makefile...
@@ -29,3 +31,10 @@ make[1]: Leaving directory '/var/yp/seunglab'
 restart some service fixed this:
 
     systemctl restart portmap ypserv
+
+## Configure in slaves
+
+[slave configuration](https://www.server-world.info/en/note?os=Ubuntu_16.04&p=nis&f=2)
+
+seems that we still need old setting, not sure which one take effect.
+[other steps](https://help.ubuntu.com/community/SettingUpNISHowTo)
