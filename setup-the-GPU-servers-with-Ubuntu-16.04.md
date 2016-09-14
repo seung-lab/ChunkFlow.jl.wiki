@@ -34,8 +34,6 @@ restart and check:
 
 ### References
 
-[the special treatment for Ubuntu 16.04](https://forums.docker.com/t/how-do-i-change-the-docker-image-installation-directory/1169/17)
-
-[nvidia docker issue](https://github.com/NVIDIA/nvidia-docker/issues/133)
-
-[create volume permission error](https://github.com/NVIDIA/nvidia-docker/issues/148)
+- [the special treatment for Ubuntu 16.04](https://forums.docker.com/t/how-do-i-change-the-docker-image-installation-directory/1169/17)
+- [nvidia docker issue](https://github.com/NVIDIA/nvidia-docker/issues/133)
+- [create volume permission error](https://github.com/NVIDIA/nvidia-docker/issues/148)
