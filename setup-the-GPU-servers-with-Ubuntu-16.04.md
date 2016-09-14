@@ -24,7 +24,12 @@ ExecStart=/usr/bin/nvidia-docker-plugin -s $SOCK_DIR -d /usr/local/nvidia-driver
 
 continue commands:
 
-    sudo systemctl start docker
+    sudo mkdir /usr/local/nvidia-docker-test
+    sudo chown nvidia-docker /usr/local/nvidia-docker-test
+
+restart and check:
+
+    sudo systemctl restart docker nvidia-docker
     systemctl status docker
 
 ### References
