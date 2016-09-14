@@ -37,4 +37,5 @@ restart some service fixed this:
 [slave configuration](https://www.server-world.info/en/note?os=Ubuntu_16.04&p=nis&f=2)
 
 seems that we still need old setting, not sure which one take effect.
+
 [other steps](https://help.ubuntu.com/community/SettingUpNISHowTo)
