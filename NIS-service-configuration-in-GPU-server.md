@@ -38,4 +38,24 @@ restart some service fixed this:
 
 seems that we still need old setting, not sure which one take effect.
 
-[other steps](https://help.ubuntu.com/community/SettingUpNISHowTo)
+[some useful other steps](https://help.ubuntu.com/community/SettingUpNISHowTo)
+
+
+Edit /etc/yp.conf and add the line:
+
+```
+ypserver 123.45.67.89
+ypserver 987.65.43.21
+```
+
+Where 123.45.67.89 and 987.65.43.21 are the NIS servers.
+
+
+It is probably a good idea to then add a portmap line to /etc/hosts.allow for security reasons:
+
+    portmap : <NIS server IP address>
+
+
+restart both portmap and NIS
+
+    sudo systemctl restart portmap nis
