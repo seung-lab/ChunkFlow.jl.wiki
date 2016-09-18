@@ -1,0 +1,262 @@
+# Inputs
+## readh5
+
+```
+"input": {
+    "kind": "readh5",
+    "params":{
+        "origin": [],
+        "voxelSize": [5,5,45],
+        "datasetName": "image",
+        "isRemoveSourceFile": false
+    },
+    "inputs": {
+        "fileName": "../assets/zfish_25397_8001_1.img.h5"
+    },
+    "outputs": {
+        "data": "img"
+    }
+},
+```
+
+## cutoutchunk
+
+```
+"input": {
+    "kind": "cutoutchunk",
+    "params":{
+        "bigArrayType": "aligned",
+        "origin":   [20001, 25001, 4001],
+        "chunkSize":     [1132, 1132, 260],
+        "voxelSize": [4,4,40]
+    },
+    "inputs": {
+      "registerFile": "/mnt/data01/datasets/pinky/4_aligned/registry.txt"
+    },
+    "outputs": {
+        "data": "img"
+    }
+},
+```
+
+# save
+
+## savechunk
+
+```
+"saveaff":{
+    "kind": "savechunk",
+    "params": {},
+    "inputs": {
+        "chunk": "aff"
+    },
+    "outputs": {
+        "prefix": "s3://zfish/dodam_aligned_stacks/2x2x2_2/affinityMap/chunk_"
+    }
+},
+```
+
+## blendchunk
+
+save chunk to bigarray
+
+```
+"blendaffinity":{
+    "kind": "blendchunk",
+    "params":{
+      "backend": "h5s"
+    },
+    "inputs": {
+        "chunk": "aff"
+    },
+    "outputs": {
+        "bigArrayDir": "/tmp/testBigArray"
+    }
+},
+```
+
+## omnification
+
+```
+"omnification":{
+    "kind": "omnification",
+    "params":{
+        "ombin": "/opt/omni",
+        "isMeshing": true
+    },
+    "inputs": {
+        "img": "img",
+        "sgm": "sgm"
+    },
+    "outputs": {
+        "prefix": "~/seungmount/research/Jingpeng/13_neuromancer/pinky/chunk_"
+    }
+}
+```
+
+## hypersquare
+
+```
+
+"hypersquare":{
+    "kind": "hypersquare",
+    "params":{
+        "segment_id_type" : "UInt16",
+        "affinity_type" : "Float32"
+    },
+    "inputs": {
+        "img": "img",
+        "sgm": "sgm"
+    },
+    "outputs": {
+        "projectsDirectory": "s3://zfish/dodam_aligned_stacks/2x2x2_2/hypersquare/"
+    }
+}
+```
+
+# Convnet inference
+## kaffe
+
+### multiscale
+
+```
+"MS":{
+    "kind": "kaffe",
+    "params":{
+        "kaffeDir": "/opt/kaffe",
+        "caffeModelFile": "/opt/kaffe/caffe.models/VD2D3D/MS/deploy.prototxt",
+        "caffeNetFile": "/opt/kaffe/experiments/pinky/MS/train_iter_80000.caffemodel.h5",
+        "outputPatchSize":    [128, 128,  16],
+        "scanParams": "None",
+        "preprocess": "rescale",
+        "deviceID": 0,
+        "isCropImg": true,
+        "cropMarginSize": [0,   0,    0],
+        "originOffset": [54, 54, 4],
+        "affWeight": 1
+    },
+    "inputs": {
+        "img": "img",
+        "aff": "aff"
+    },
+    "outputs": {
+        "aff": "aff"
+    }
+},
+```
+
+### multiscale filter
+```
+"MSF":{
+    "kind": "kaffe",
+    "params":{
+        "kaffeDir": "/opt/kaffe",
+        "caffeModelFile": "/opt/kaffe/models/MSF/deploy.prototxt",
+        "caffeNetFile": "/opt/kaffe/experiments/zfish/MSF/train_iter_250000.caffemodel.h5",
+        "outputPatchSize":    [150, 150,  12],
+        "scanParams": "None",
+        "deviceID": 0,
+        "isCropImg": true,
+        "cropMarginSize": [6,   6,    0],
+        "originOffset": [54, 54, 4],
+        "affWeight": 0.33333333
+    },
+    "inputs": {
+        "img": "img",
+        "aff": "aff"
+    },
+    "outputs": {
+        "aff": "aff"
+    }
+},
+```
+
+## ZNNi
+
+### multiscale
+```
+"znni":{
+    "kind": "znni",
+    "params":{
+        "znniBinaryFile": "/opt/ZNNi/code/bin/multiscale/znni_gpu",
+        "deviceID": 0,
+        "fnet": "s3://znn/experiments/zfish/net_290000.h5",
+        "outputPatchSize": [256, 256, 17],
+        "fieldOfView": [109, 109, 9],
+        "isExchangeAffXZ": true,
+        "affWeight": 0.333333333
+    },
+    "inputs": {
+        "img": "img",
+        "aff": "aff"
+    },
+    "outputs": {
+        "aff": "aff"
+    }
+},
+```
+
+# Processing
+
+## watershed
+
+```
+"watershed":{
+    "kind": "atomicseg",
+    "params": {
+        "low": 0.1,
+        "high": 0.8,
+        "thresholds": [
+            {
+                "size": 800,
+                "threshold": 0.2
+            }
+        ],
+        "dust": 600,
+        "isThresholdRelative": true
+    },
+    "inputs": {
+        "aff": "aff"
+    },
+    "outputs": {
+        "seg": "seg"
+    }
+},
+```
+
+## agglomeration
+```
+"agglomeration":{
+    "kind":"agglomeration",
+    "params":{
+        "mode": "mean",
+        "isDeleteAff": true
+    },
+    "inputs": {
+        "seg": "seg",
+        "aff": "aff"
+    },
+    "outputs": {
+        "sgm": "sgm"
+    }
+},
+```
+
+# Manipulation
+
+## crop
+
+```
+"cropImg":{
+  "kind": "crop",
+  "params": {
+    "cropMarginSize": [54, 54, 4]
+  },
+  "inputs":{
+    "img": "img"
+  },
+  "outputs":{
+    "img": "img"
+  }
+},
+```
