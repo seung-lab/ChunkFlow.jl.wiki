@@ -10,13 +10,9 @@ put your ID and key, set region to be `us-east-1`
     aws ecr get-login
 you'll get the command to make `docker` login to AWS, run it with `sudo`
 
-## Pipeline in local workstation
+## Pipeline in local workstation or GPU server
 
-    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v /usr/people/jingpeng/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.4.0 bash
-
-## Pipeline in TitanX GPU server
-
-    sudo nvidia-docker run --net=host -i -t 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.3.4 bash
+    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v /usr/people/jingpeng/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.4.3 bash
 
 ## Pipeline in AWS instances
 ### mount the local instance storage
