@@ -39,6 +39,26 @@
 },
 ```
 
+use a reference chunk to get origin
+
+```
+"input_img": {
+    "kind": "cutoutchunk",
+    "params":{
+        "bigArrayType": "aligned",
+        "chunkSize":    [1024,   1024,    252],
+        "voxelSize":    [4,     4,      40]
+    },
+    "inputs": {
+      "registerFile": "/mnt/data01/datasets/pinky/4_aligned/registry.txt",
+      "originReferenceChunk": "sgm"
+    },
+    "outputs": {
+        "data": "img"
+    }
+},
+```
+
 # save
 
 ## savechunk
