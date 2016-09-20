@@ -21,6 +21,8 @@
 
 ## cutoutchunk
 
+### cutout from 2D aligned image sections
+
 ```
 "input": {
     "kind": "cutoutchunk",
@@ -32,6 +34,26 @@
     },
     "inputs": {
       "registerFile": "/mnt/data01/datasets/pinky/4_aligned/registry.txt"
+    },
+    "outputs": {
+        "data": "img"
+    }
+},
+```
+
+### cutout from 3D HDF5 cubes
+
+```
+"input": {
+    "kind": "cutoutchunk",
+    "params":{
+        "bigArrayType": "h5s",
+        "origin":   [12235, 4043, 4001],
+        "chunkSize":     [1132, 1132, 260],
+        "voxelSize": [4,4,40]
+    },
+    "inputs": {
+      "h5sDir": "/mnt/data01/datasets/pinky/5_finished/10percent"
     },
     "outputs": {
         "data": "img"
