@@ -302,3 +302,16 @@ save chunk to bigarray
   }
 },
 ```
+
+## remove data from dictchannel
+
+```
+"removeaff":{
+    "kind": "remove",
+    "params": {},
+    "inputs": {
+        "datas": ["aff"]
+    },
+    "outputs": {}
+},
+```
