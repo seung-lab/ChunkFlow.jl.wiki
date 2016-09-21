@@ -12,13 +12,13 @@ you'll get the command to make `docker` login to AWS, run it with `sudo`
 
 ## Pipeline in local workstation or GPU server
 
-just run pipeline
-
-    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v /usr/people/jingpeng/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.4.5 julia /opt/ChunkFlow.jl/scripts/main.jl -a pinky-stage-1 -d 0
-
-use bash to do more things:
+hack into the docker image:
 
     sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v /usr/people/jingpeng/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.4.5 bash
+
+run pipeline
+
+    cd /opt/ChunkFlow.jl/scripts/; julia main.jl -a pinky-stage-1 -d 0
 
 ## Pipeline in AWS instances
 ### mount the local instance storage
