@@ -18,7 +18,7 @@ just run pipeline
 
 use bash to do more things:
 
-    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v /usr/people/jingpeng/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.4.3 bash
+    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v /usr/people/jingpeng/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.4.5 bash
 
 ## Pipeline in AWS instances
 ### mount the local instance storage
