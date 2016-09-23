@@ -20,6 +20,10 @@ run pipeline
 
     cd /opt/ChunkFlow.jl/scripts/; julia main.jl -a pinky-stage-1 -d 0
 
+or [directly run multiple commands](http://timmurphy.org/2015/02/27/running-multiple-programs-in-a-docker-container-from-the-command-line/)
+
+    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v /usr/people/jingpeng/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.4.5 bash -c 'cd /opt/ChunkFlow.jl/scripts/  && julia main.jl -a pinky-stage-1 -d 0'
+
 ## Pipeline in AWS instances
 ### mount the local instance storage
 
