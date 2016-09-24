@@ -24,6 +24,16 @@ or [directly run multiple commands](http://timmurphy.org/2015/02/27/running-mult
 
     sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v /usr/people/jingpeng/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.4.5 bash -c 'cd /opt/ChunkFlow.jl/scripts/  && julia main.jl -a pinky-stage-1 -d 0'
 
+this doesn't work now, can not find caffe. seems this did not execute `.bashrc` file. add these should work.
+
+```
+export PYTHONPATH=$PYTHONPATH:/OPT
+export PYTHONPATH=$PYTHONPATH:/opt/caffe/python
+export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers
+export PYTHONPATH=$PYTHONPATH:/opt/kaffe
+export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib
+```
+
 ## Pipeline in AWS instances
 ### mount the local instance storage
 
