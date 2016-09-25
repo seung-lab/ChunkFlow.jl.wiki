@@ -1,5 +1,7 @@
 # Inputs
-## readh5
+
+
+### read from hdf5 file
 
 ```
 "input": {
@@ -18,6 +20,27 @@
     }
 },
 ```
+
+### read chunk
+
+```
+"input": {
+    "kind": "readchunk",
+    "params":{
+        "origin": [],
+        "chunkSize": [2048,2048,256],
+        "voxelSize": [4,4,40]
+    },
+    "inputs": {
+        "prefix": "s3://seunglab/pinky/all/imagechunks/chunk_",
+        "suffix": ".img.h5"
+    },
+    "outputs": {
+        "data": "img"
+    }
+},
+```
+
 
 ## cutoutchunk
 
