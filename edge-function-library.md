@@ -96,7 +96,7 @@
     },
     "inputs": {
       "registerFile": "/mnt/data01/datasets/pinky/4_aligned/registry.txt",
-      "originReferenceChunk": "sgm"
+      "referenceChunk": "sgm"
     },
     "outputs": {
         "data": "img"
