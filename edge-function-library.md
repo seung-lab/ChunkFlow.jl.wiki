@@ -326,6 +326,28 @@ save chunk to bigarray
 },
 ```
 
+## remove affinity edges in black image regions
+
+use threshold to make a binary mask. The lower intensity voxels were masked as `true`.
+use **2D** connectivity analysis to detect the region sizes in each section.
+
+```
+"maskaff":{
+    "kind": "maskaffinity",
+    "params": {
+        "threshold": 1,
+        "sizeThreshold": 400,
+    },
+    "inputs": {
+        "img": "img",
+        "aff": "aff"
+    },
+    "outputs": {
+        "aff": "aff"
+    }
+},
+```
+
 ## remove data from dictchannel
 
 ```
