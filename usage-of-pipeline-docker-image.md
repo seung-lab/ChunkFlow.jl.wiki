@@ -43,3 +43,17 @@ should mount the `/usr/lib/` for omni
 mount the instance storage to `/tmp`, which was mounted in `/mnt` in default.
 
     docker run --net=host -i -t -v /tmp:/tmp -v /mnt:/mnt 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.3.1 bash
+
+### run docker worker with spot instance
+
+user_data
+
+```
+#!/bin/bash
+
+# in spot instance, it is xvdca and xvdcb
+mkfs -t ext4 /dev/xvdca
+mount /dev/xvdca /tmp
+
+docker run --net=host -i -t  -v /tmp:/tmp 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.6.8 bash -c 'source /root/.bashrc  && julia /opt/ChunkFlow.jl/scripts/main.jl -a pinky-neo'
+```
