@@ -55,5 +55,6 @@ user_data
 mkfs -t ext4 /dev/xvdca
 mount /dev/xvdca /tmp
 
-docker run --net=host -i -t  -v /tmp:/tmp 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.6.8 bash -c 'source /root/.bashrc  && julia /opt/ChunkFlow.jl/scripts/main.jl -a pinky-neo'
+docker run --net=host -i -v /tmp:/tmp 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.6.8 bash -c 'source /root/.bashrc  && julia /opt/ChunkFlow.jl/scripts/main.jl -a pinky-neo'
 ```
+Note that there [should not be `-t` with docker run](http://stackoverflow.com/questions/29380344/docker-exec-it-returns-cannot-enable-tty-mode-on-non-tty-input)
