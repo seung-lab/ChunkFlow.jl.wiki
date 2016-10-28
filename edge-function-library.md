@@ -84,6 +84,28 @@
 },
 ```
 
+### cutout from image tiles in [DVID](https://github.com/janelia-flyem/dvid)
+
+```
+"input": {
+    "kind": "cutoutchunk",
+    "params":{
+        "bigArrayType": "dvidimagetile",
+        "port": 8000,
+        "node": "5c",
+        "origin":   [12235, 4043, 4001],
+        "chunkSize":     [1132, 1132, 260],
+        "voxelSize": [4,4,40]
+    },
+    "inputs": {
+      "address": "localhost"
+    },
+    "outputs": {
+        "data": "img"
+    }
+},
+```
+
 ### use a reference chunk to get origin
 
 ```
@@ -336,7 +358,7 @@ use **2D** connectivity analysis to detect the region sizes in each section.
     "kind": "maskaffinity",
     "params": {
         "threshold": 1,
-        "sizeThreshold": 400,
+        "sizeThreshold": 400, # optional, without this, will not do connectivity analysis
     },
     "inputs": {
         "img": "img",
