@@ -14,15 +14,15 @@ you'll get the command to make `docker` login to AWS, run it with `sudo`
 
 hack into the docker image:
 
-    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v ~/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.4.5 bash
+    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v ~/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.8.1 bash
 
 run pipeline
 
-    cd /opt/ChunkFlow.jl/scripts/; julia main.jl -a pinky-stage-1 -d 0
+    cd /opt/ChunkFlow.jl/scripts/; julia -O3 --check-bounds=no --math-mode=fast main.jl -a pinky-stage-1 -d 0
 
 or [directly run multiple commands](http://timmurphy.org/2015/02/27/running-multiple-programs-in-a-docker-container-from-the-command-line/)
 
-    sudo nvidia-docker run --net=host -i -t -v /mnt/data:/mnt/data01 -v /mnt/data02:/mnt/data02 -v /usr/people/jingpeng/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.6.0 bash -c 'source /root/.bashrc  && julia /opt/ChunkFlow.jl/scripts/main.jl -a pinky-stage-1 -d 0'
+    sudo nvidia-docker run --net=host -i -t -v /mnt/data:/mnt/data01 -v /mnt/data02:/mnt/data02 -v /usr/people/jingpeng/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.6.0 bash -c 'source /root/.bashrc  && julia -O3 --check-bounds=no --math-mode=fast /opt/ChunkFlow.jl/scripts/main.jl -a chunkflow-tasks -d 0'
 
 ## Pipeline in AWS instances
 ### mount the local instance storage
@@ -36,13 +36,13 @@ or [directly run multiple commands](http://timmurphy.org/2015/02/27/running-mult
 ### run docker in cpu instance
 should mount the `/usr/lib/` for omni
     
-    docker run --net=host -i -t -v /tmp:/tmp -v /mnt:/mnt -v /usr/lib:/usr/lib 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.3.1 bash
+    docker run --net=host -i -t -v /tmp:/tmp -v /mnt:/mnt -v /usr/lib:/usr/lib 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.8.1 bash
 
 ### run docker in gpu instance
 
 mount the instance storage to `/tmp`, which was mounted in `/mnt` in default.
 
-    docker run --net=host -i -t -v /tmp:/tmp -v /mnt:/mnt 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.3.1 bash
+    docker run --net=host -i -t -v /tmp:/tmp -v /mnt:/mnt 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.8.1 bash
 
 ### run docker worker with spot instance
 
@@ -55,6 +55,6 @@ user_data
 mkfs -t ext4 /dev/xvdca
 mount /dev/xvdca /tmp
 
-docker run --net=host -i -v /tmp:/tmp 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.7.2 bash -c 'source /root/.bashrc  && julia /opt/ChunkFlow.jl/scripts/main.jl -a chunkflow-tasks'
+docker run --net=host -i -v /tmp:/tmp 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.7.2 bash -c 'source /root/.bashrc  && julia -O3 --check-bounds=no --math-mode=fast /opt/ChunkFlow.jl/scripts/main.jl -a chunkflow-tasks'
 ```
 Note that there [should not be `-t` with docker run](http://stackoverflow.com/questions/29380344/docker-exec-it-returns-cannot-enable-tty-mode-on-non-tty-input)
