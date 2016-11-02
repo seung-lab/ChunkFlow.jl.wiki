@@ -22,7 +22,7 @@ run pipeline
 
 or [directly run multiple commands](http://timmurphy.org/2015/02/27/running-multiple-programs-in-a-docker-container-from-the-command-line/)
 
-    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v /usr/people/jingpeng/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.8.5 bash -c 'source /root/.bashrc  && julia -O3 --check-bounds=no --math-mode=fast /opt/ChunkFlow.jl/scripts/main.jl -a chunkflow-tasks -d 0'
+    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v ~/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.8.5 bash -c 'source /root/.bashrc  && julia -O3 --check-bounds=no --math-mode=fast /opt/ChunkFlow.jl/scripts/main.jl -a chunkflow-tasks -d 0'
 
 ## Pipeline in AWS instances
 ### mount the local instance storage
