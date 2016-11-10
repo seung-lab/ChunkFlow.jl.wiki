@@ -358,7 +358,6 @@ use **2D** connectivity analysis to detect the region sizes in each section.
 "maskaff":{
     "kind": "maskaffinity",
     "params": {
-        "threshold": 1,
         "sizeThreshold": 400, # optional, without this, will not do connectivity analysis
     },
     "inputs": {
