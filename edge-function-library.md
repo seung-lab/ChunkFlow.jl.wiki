@@ -53,6 +53,7 @@
         "bigArrayType": "aligned",
         "origin":   [20001, 25001, 4001],
         "chunkSize":     [1132, 1132, 260],
+        "isRemoveNaN":  false, # optional, remove NaN elements
         "voxelSize": [4,4,40]
     },
     "inputs": {
