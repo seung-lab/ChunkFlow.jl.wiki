@@ -14,15 +14,15 @@ you'll get the command to make `docker` login to AWS, run it with `sudo`
 
 [directly run pipeline using docker image](http://timmurphy.org/2015/02/27/running-multiple-programs-in-a-docker-container-from-the-command-line/) (recommemded)
 
-    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v ~/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.9.3 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast /root/.julia/v0.5/ChunkFlow/scripts/main.jl -a zfish-inference -d 3'
+    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v ~/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.9.4 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast /root/.julia/v0.5/ChunkFlow/scripts/main.jl -a zfish-inference -d 0'
 
 You can also hack into the docker image:
 
-    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v ~/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.8.1 bash
+    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v ~/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.9.4 bash
 
 and then run pipeline
 
-    cd /opt/ChunkFlow.jl/scripts/; julia -O3 --check-bounds=no --math-mode=fast main.jl -a pinky-stage-1 -d 0
+    cd ~/.julia/v0.5/ChunkFlow/scripts/; julia -O3 --check-bounds=no --math-mode=fast main.jl -a pinky-stage-1 -d 0
 
 ## Pipeline in AWS instances
 ### mount the local instance storage
