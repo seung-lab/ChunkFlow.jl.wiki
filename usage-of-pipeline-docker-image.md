@@ -42,7 +42,7 @@ should mount the `/usr/lib/` for omni
 
 mount the instance storage to `/tmp`, which was mounted in `/mnt` in default.
 
-    docker run --net=host -i -t -v /tmp:/tmp -v /mnt:/mnt 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.9.6 bash
+    nvidia-docker run --net=host -i -t -v /tmp:/tmp -v /mnt:/mnt 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.9.6 bash
 
 ### run docker worker with spot instance
 
@@ -55,6 +55,6 @@ user_data
 mkfs -t ext4 /dev/xvdca
 mount /dev/xvdca /tmp
 
-docker run --net=host -i -v /tmp:/tmp 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.9.6 bash -c 'source /root/.bashrc  && julia -O3 --check-bounds=no --math-mode=fast /opt/ChunkFlow.jl/scripts/main.jl -a chunkflow-tasks'
+nvidia-docker run --net=host -i -v /tmp:/tmp 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v0.9.6 bash -c 'source /root/.bashrc  && julia -O3 --check-bounds=no --math-mode=fast /opt/ChunkFlow.jl/scripts/main.jl -a chunkflow-tasks'
 ```
 Note that there [should not be `-t` with docker run](http://stackoverflow.com/questions/29380344/docker-exec-it-returns-cannot-enable-tty-mode-on-non-tty-input)
