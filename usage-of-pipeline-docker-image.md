@@ -64,7 +64,8 @@ nvidia-docker run --net=host -i -v /tmp:/tmp 098703261575.dkr.ecr.us-east-1.amaz
 ```
 #!/bin/bash
 apt-get update && apt-get install -y nfs-common
-mkdir /mnt/zfish
+# mkdir /mnt/channel
+# mkdir /mnt/affinity
 mount -t nfs 172.31.39.101:/mnt/channel /mnt/channel
 mount -t nfs 172.31.39.101:/mnt/affinity /mnt/affinity
 
