@@ -61,6 +61,23 @@ mount /dev/xvdca /tmp
 nvidia-docker run --net=host -i -v /tmp:/tmp 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.0.1 bash -c 'source /root/.bashrc  && julia -O3 --check-bounds=no --math-mode=fast -p 8 /opt/ChunkFlow.jl/scripts/main.jl -a chunkflow-tasks'
 ```
 
+### user_data in p2.xlarge instance
+```
+#!/bin/bash
+apt-get update && apt-get install -y nfs-common
+# mkdir /mnt/channel
+# mkdir /mnt/affinity
+mount -t nfs 172.31.39.101:/mnt/channel /mnt/channel
+mount -t nfs 172.31.39.101:/mnt/affinity /mnt/affinity
+
+mount --bind /mnt/channel/ /mnt/channel/ && sudo mount --make-shared /mnt/channel/
+mount --bind /mnt/affinity/ /mnt/affinity/ && sudo mount --make-shared /mnt/affinity/
+su ubuntu -c 'eval "$(aws ecr get-login)"'
+
+sudo nvidia-docker run --net=host -i -v /mnt/channel:/mnt/data01/datasets/zebrafish/4_aligned -v /mnt/affinity:/root/seungmount/research/Jingpeng/14_zfish/jknet/4x4x4/affinitymap 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.0.1 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 2 ~/.julia/v0.5/ChunkFlow/scripts/main.jl -d 0 -a zfish-inference'
+```
+
+### user_data in p2.8xlarge instance
 ```
 #!/bin/bash
 apt-get update && apt-get install -y nfs-common
