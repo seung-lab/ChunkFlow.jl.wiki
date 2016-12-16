@@ -53,6 +53,8 @@
         "bigArrayType": "aligned",
         "origin":   [20001, 25001, 4001],
         "chunkSize":     [1132, 1132, 260],
+        "originOffset": [-16384,-16384,-16384], # change the origin before cutout
+        "offset":       [16384,16384,16384],    # change the offset after cutout
         "isRemoveNaN":  false, # optional, remove NaN elements
         "voxelSize": [4,4,40]
     },
