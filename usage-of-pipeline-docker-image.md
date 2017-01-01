@@ -27,6 +27,10 @@ and then run pipeline
 
     cd ~/.julia/v0.5/ChunkFlow/scripts/; julia -O3 --check-bounds=no --math-mode=fast main.jl -a pinky-stage-1 -d 0
 
+> make sure that the `Message Retention Period` in your SQS queue is longer than your computation time. The default is 4 days and the maximum is 14 days.
+
+> make sure that the `Default Visibility Timeout` is longer than the computation time of one task, so the task will not be done twice.
+
 ## Pipeline in AWS instances
 ### mount the local instance storage
 
