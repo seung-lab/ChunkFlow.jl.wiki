@@ -87,6 +87,29 @@
 },
 ```
 
+
+### cutout from Google Cloud Storage or AWS S3
+
+```
+"input": {
+    "kind": "cutoutchunk",
+    "params":{
+        "bigArrayType": "gs", | "s3"
+        "origin":   [-15413, -6197, -3],
+        "chunkSize": [1132, 1132,  136],
+        "offset":    [16384,16384,16384],
+        "voxelSize": [4,4,40],
+        "nonzeroRatioThreshold": 0.01
+    },
+    "inputs": {
+      "path": "gs://bucket/key1/subkey2/"
+    },
+    "outputs": {
+        "data": "img"
+    }
+},
+```
+
 ### cutout from image tiles in [DVID](https://github.com/janelia-flyem/dvid)
 
 ```
@@ -115,7 +138,7 @@
 "input_img": {
     "kind": "cutoutchunk",
     "params":{
-        "bigArrayType": "aligned",
+        "bigArrayType": "aligned", 
         "chunkSize":    [1024,   1024,    252],
         "voxelSize":    [4,     4,      40]
     },
@@ -154,7 +177,7 @@ save chunk to bigarray
 "blendaffinity":{
     "kind": "blendchunk",
     "params":{
-      "backend": "h5s"
+      "backend": "h5s" | "gs" | "s3"
     },
     "inputs": {
         "chunk": "aff"
