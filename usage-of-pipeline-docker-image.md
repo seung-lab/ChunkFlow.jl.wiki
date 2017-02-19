@@ -14,11 +14,11 @@ you'll get the command to make `docker` login to AWS, run it with `sudo`
 
 [directly run pipeline using docker image](http://timmurphy.org/2015/02/27/running-multiple-programs-in-a-docker-container-from-the-command-line/) (recommemded)
 
-    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v ~/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.2.2 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 6 /root/.julia/v0.5/ChunkFlow/scripts/main.jl -a pinky-inference -w 6 -d 0'
+    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v ~/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.2.3 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 6 /root/.julia/v0.5/ChunkFlow/scripts/main.jl -a pinky-inference -w 6 -d 0'
 
 
 
-    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v ~/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.2.2 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 16 /root/.julia/v0.5/ChunkFlow/scripts/main.jl -a zfish-seg'
+    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v ~/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.2.3 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 16 /root/.julia/v0.5/ChunkFlow/scripts/main.jl -a zfish-seg'
 
 You can also hack into the docker image:
 
@@ -51,7 +51,7 @@ mount the instance storage to `/tmp`, which was mounted in `/mnt` in default.
 
 ### run docker worker with spot instance
 
-user_data
+#### user_data of normal cpu instances
 
 ```
 #!/bin/bash
@@ -63,7 +63,7 @@ mount /dev/xvdca /tmp
 nvidia-docker run --net=host -i -v /tmp:/tmp 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.0.1 bash -c 'source /root/.bashrc  && julia -O3 --check-bounds=no --math-mode=fast -p 8 /opt/ChunkFlow.jl/scripts/main.jl -a chunkflow-tasks'
 ```
 
-### user_data in p2.xlarge instance
+#### user_data in p2.xlarge instance
 ```
 #!/bin/bash
 apt-get update && apt-get install -y nfs-common
@@ -76,10 +76,10 @@ mount --bind /mnt/channel/ /mnt/channel/ && sudo mount --make-shared /mnt/channe
 mount --bind /mnt/affinity/ /mnt/affinity/ && sudo mount --make-shared /mnt/affinity/
 su ubuntu -c 'eval "$(aws ecr get-login)"'
 
-sudo nvidia-docker run --net=host -i -v /mnt/channel:/mnt/data01/datasets/zebrafish/4_aligned -v /mnt/affinity:/root/seungmount/research/Jingpeng/14_zfish/jknet/4x4x4/affinitymap 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.0.1 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 2 ~/.julia/v0.5/ChunkFlow/scripts/main.jl -d 0 -a zfish-inference'
+sudo nvidia-docker run --net=host -i -v /mnt/channel:/mnt/data01/datasets/zebrafish/4_aligned -v /mnt/affinity:/root/seungmount/research/Jingpeng/14_zfish/jknet/4x4x4/affinitymap 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.2.3 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 2 ~/.julia/v0.5/ChunkFlow/scripts/main.jl -d 0 -a pinky-inference'
 ```
 
-### user_data in p2.8xlarge instance
+#### user_data in p2.8xlarge instance
 ```
 #!/bin/bash
 apt-get update && apt-get install -y nfs-common
@@ -94,7 +94,7 @@ su ubuntu -c 'eval "$(aws ecr get-login)"'
 
 for GPU_ID in {0..7}
 do
-stdbuf -oL -eL su ubuntu -c "nohup sudo nvidia-docker run --net=host -i -v /mnt/channel:/mnt/data01/datasets/zebrafish/4_aligned -v /mnt/affinity:/root/seungmount/research/Jingpeng/14_zfish/jknet/4x4x4/affinitymap 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.0.1 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 2 ~/.julia/v0.5/ChunkFlow/scripts/main.jl -d $GPU_ID -a zfish-wwong-small-inference'" &> ~/log${GPU_ID}.txt &
+stdbuf -oL -eL su ubuntu -c "nohup sudo nvidia-docker run --net=host -i -v /mnt/channel:/mnt/data01/datasets/zebrafish/4_aligned -v /mnt/affinity:/root/seungmount/research/Jingpeng/14_zfish/jknet/4x4x4/affinitymap 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.2.3 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 2 ~/.julia/v0.5/ChunkFlow/scripts/main.jl -d $GPU_ID -a pinky-inference'" &> ~/log${GPU_ID}.txt &
 done
 ```
 Note that there [should not be `-t` with docker run](http://stackoverflow.com/questions/29380344/docker-exec-it-returns-cannot-enable-tty-mode-on-non-tty-input)
