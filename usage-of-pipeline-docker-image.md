@@ -14,7 +14,7 @@ you'll get the command to make `docker` login to AWS, run it with `sudo`
 
 [directly run pipeline using docker image](http://timmurphy.org/2015/02/27/running-multiple-programs-in-a-docker-container-from-the-command-line/) (recommemded)
 
-    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v ~/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.2.3 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 6 /root/.julia/v0.5/ChunkFlow/scripts/main.jl -a pinky-inference -w 6 -d 0'
+    sudo nvidia-docker run --net=host -i -t -v /mnt/data01:/mnt/data01 -v /mnt/data02:/mnt/data02 -v ~/seungmount:/root/seungmount 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.2.3 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 10 /root/.julia/v0.5/ChunkFlow/scripts/main.jl -a pinky-inference -w 10 -d 0'
 
 
 
@@ -47,9 +47,8 @@ should mount the `/usr/lib/` for omni
 
 mount the instance storage to `/tmp`, which was mounted in `/mnt` in default.
 
-    nvidia-docker run --net=host -i -t -v /tmp:/tmp -v /mnt:/mnt 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.0.1 bash
+    nvidia-docker run --net=host -i -t -v /tmp:/tmp -v /mnt:/mnt 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.2.3 bash
 
-### run docker worker with spot instance
 
 #### user_data of normal cpu instances
 
@@ -60,23 +59,20 @@ mount the instance storage to `/tmp`, which was mounted in `/mnt` in default.
 mkfs -t ext4 /dev/xvdca
 mount /dev/xvdca /tmp
 
-nvidia-docker run --net=host -i -v /tmp:/tmp 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.0.1 bash -c 'source /root/.bashrc  && julia -O3 --check-bounds=no --math-mode=fast -p 8 /opt/ChunkFlow.jl/scripts/main.jl -a chunkflow-tasks'
+nvidia-docker run --net=host -i -v /tmp:/tmp 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.0.1 bash -c 'source /root/.bashrc  && julia -O3 --check-bounds=no --math-mode=fast -p 10 /opt/ChunkFlow.jl/scripts/main.jl -w 10 -a chunkflow-tasks'
 ```
 
 #### user_data in p2.xlarge instance
 ```
 #!/bin/bash
-apt-get update && apt-get install -y nfs-common
-# mkdir /mnt/channel
-# mkdir /mnt/affinity
-mount -t nfs 172.31.39.101:/mnt/channel /mnt/channel
-mount -t nfs 172.31.39.101:/mnt/affinity /mnt/affinity
 
-mount --bind /mnt/channel/ /mnt/channel/ && sudo mount --make-shared /mnt/channel/
-mount --bind /mnt/affinity/ /mnt/affinity/ && sudo mount --make-shared /mnt/affinity/
+#apt-get update && apt-get install -y nfs-common
+#mkfs -t ext4 /dev/xvdca
+#mount /dev/xvdca /tmp
+
 su ubuntu -c 'eval "$(aws ecr get-login)"'
 
-sudo nvidia-docker run --net=host -i -v /mnt/channel:/mnt/data01/datasets/zebrafish/4_aligned -v /mnt/affinity:/root/seungmount/research/Jingpeng/14_zfish/jknet/4x4x4/affinitymap 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.2.3 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 2 ~/.julia/v0.5/ChunkFlow/scripts/main.jl -d 0 -a pinky-inference'
+sudo nvidia-docker run --net=host -i 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.2.3 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 10 ~/.julia/v0.5/ChunkFlow/scripts/main.jl -w 10 -d 0 -a pinky-inference'
 ```
 
 #### user_data in p2.8xlarge instance
