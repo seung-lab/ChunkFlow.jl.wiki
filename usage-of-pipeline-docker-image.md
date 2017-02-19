@@ -70,9 +70,9 @@ nvidia-docker run --net=host -i -v /tmp:/tmp 098703261575.dkr.ecr.us-east-1.amaz
 #mkfs -t ext4 /dev/xvdca
 #mount /dev/xvdca /tmp
 
-sudo su ubuntu -c 'eval "$(aws ecr get-login)"'
+su ubuntu -c 'eval "$(aws ecr get-login)"'
 
-sudo nvidia-docker run --net=host -i 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.2.3 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 10 ~/.julia/v0.5/ChunkFlow/scripts/main.jl -w 10 -d 0 -a pinky-inference'
+su ubuntu -c """nvidia-docker run --net=host -i 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.2.3 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 10 ~/.julia/v0.5/ChunkFlow/scripts/main.jl -w 10 -d 0 -a pinky-inference'"""
 ```
 
 #### user_data in p2.8xlarge instance
