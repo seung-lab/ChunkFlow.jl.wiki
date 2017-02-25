@@ -62,7 +62,7 @@ mount /dev/xvdca /tmp
 nvidia-docker run --net=host -i -v /tmp:/tmp 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.0.1 bash -c 'source /root/.bashrc  && julia -O3 --check-bounds=no --math-mode=fast -p 10 /opt/ChunkFlow.jl/scripts/main.jl -w 10 -a chunkflow-tasks'
 ```
 
-### user_data in cpu instances for segmentation
+#### user_data in cpu instances for segmentation
 ```
 #!/bin/bash
 
