@@ -357,6 +357,22 @@ save chunk to bigarray
 
 # Manipulation
 
+## downsample
+```
+"donwsample":{
+    "kind": "downsample",
+    "params":{
+        "scale": [8,8,1,1],
+    },
+    "inputs":{
+        "chunk": "aff"
+    },
+    "outputs":{
+        "chunk": "aff"
+    }
+},
+```
+
 ## crop
 
 ```
