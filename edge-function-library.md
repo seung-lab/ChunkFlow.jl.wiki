@@ -177,7 +177,8 @@ save chunk to bigarray
 "blendaffinity":{
     "kind": "blendchunk",
     "params":{
-      "backend": "h5s" | "gs" | "s3"
+        "backend": "h5s" | "gs" | "s3" | "boss",
+        "chunkSize": [512,512,16]
     },
     "inputs": {
         "chunk": "aff"
