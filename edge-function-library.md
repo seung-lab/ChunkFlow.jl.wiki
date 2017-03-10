@@ -189,6 +189,22 @@ save chunk to bigarray
 },
 ```
 
+### blend chunk to Google Cloud Storage
+```
+"blendsegmentation":{
+    "kind": "blendchunk",
+    "params":{
+        "backend": "gs"
+    },
+    "inputs": {
+        "chunk": "seg"
+    },
+    "outputs": {
+        "path": "gs://neuroglancer/snemi3dtest_v0/segmentation_jwu/6_6_30/"
+    }
+}
+```
+
 ## omnification
 
 ```
