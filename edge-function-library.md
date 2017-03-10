@@ -424,3 +424,20 @@ use **2D** connectivity analysis to detect the region sizes in each section.
     "outputs": {}
 },
 ```
+
+## merge supervoxels by thresholding 
+thresholding the MST, and merge some supervoxels to get a plain segmentation
+```
+"merge":{
+    "kind": "mergeseg",
+    "params": {
+         "threshold": 0.3
+    },
+    "inputs": {
+        "sgm": "sgm"
+    },
+    "outputs": {
+        "seg": "seg"
+    }
+},
+```
