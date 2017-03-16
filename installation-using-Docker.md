@@ -1,8 +1,8 @@
 ## Installation Using Docker
 ### Install nvidia-docker
-- [docker installation](https://docs.docker.com/engine/installation/linux/ubuntulinux/)
-- [nvidia docker ](https://github.com/NVIDIA/nvidia-docker/wiki/Installation)
-- [nvidia docker deb package](https://github.com/NVIDIA/nvidia-docker/releases/download/v1.0.0-rc.3/nvidia-docker_1.0.0.rc.3-1_amd64.deb)
+- [Docker Installation](https://docs.docker.com/engine/installation/linux/ubuntulinux/)
+- [Nvidia Docker Installation](https://github.com/NVIDIA/nvidia-docker/wiki/Installation)
+- [Nvidia Docker Releases](https://github.com/NVIDIA/nvidia-docker/releases)
 
 
 
