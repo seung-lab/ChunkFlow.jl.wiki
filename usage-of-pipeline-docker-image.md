@@ -75,20 +75,6 @@ eval "$(aws ecr get-login)"
 docker run --net=host -i 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.2.4 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 4 ~/.julia/v0.5/ChunkFlow/scripts/main.jl -w 2 -a pinky-segment'
 ```
 
-#### user_data in r4x.large instance
-special docker image compiled Julia with MKL in r4.xlarge instance
-```
-#!/bin/bash
-
-#apt-get update && apt-get install -y nfs-common
-#mkfs -t ext4 /dev/xvdca
-#mount /dev/xvdca /tmp
-
-eval "$(aws ecr get-login)"
-
-docker run --net=host -i 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.2.5.r4x.large bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && /opt/julia/julia -O3 --check-bounds=no --math-mode=fast -p 4 ~/.julia/v0.5/ChunkFlow/scripts/main.jl -w 2 -a pinky-segment'
-```
-
 #### user_data in p2.xlarge instance
 ```
 #!/bin/bash
