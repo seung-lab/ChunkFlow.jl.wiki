@@ -3,7 +3,7 @@
 
 ### read from hdf5 file
 
-```
+```json
 "input": {
     "kind": "readh5",
     "params":{
@@ -23,7 +23,7 @@
 
 ### read chunk
 
-```
+```json
 "input": {
     "kind": "readchunk",
     "params":{
@@ -46,7 +46,7 @@
 
 ### cutout from 2D aligned image sections
 
-```
+```json
 "input": {
     "kind": "cutoutchunk",
     "params":{
@@ -69,7 +69,7 @@
 
 ### cutout from 3D HDF5 cubes
 
-```
+```json
 "input": {
     "kind": "cutoutchunk",
     "params":{
@@ -90,7 +90,7 @@
 
 ### cutout from Google Cloud Storage or AWS S3
 
-```
+```json
 "input": {
     "kind": "cutoutchunk",
     "params":{
@@ -112,7 +112,7 @@
 
 ### cutout from image tiles in [DVID](https://github.com/janelia-flyem/dvid)
 
-```
+```json
 "input": {
     "kind": "cutoutchunk",
     "params":{
@@ -134,7 +134,7 @@
 
 ### use a reference chunk to get origin
 
-```
+```json
 "input_img": {
     "kind": "cutoutchunk",
     "params":{
@@ -154,9 +154,25 @@
 
 # save
 
+## saveh5
+```json
+"saveh5":{
+    "kind": "saveh5",
+    "params": {
+        "datasetName": "img",
+        "compression": "deflate",
+        "fileNamePrefix": "gs://zfish/affinitymap/block_"
+    },
+    "inputs": {
+        "chunk": "aff"
+    },
+    "outputs": {}
+},
+```
+
 ## savechunk
 
-```
+```json
 "saveaff":{
     "kind": "savechunk",
     "params": {},
@@ -173,7 +189,7 @@
 
 save chunk to bigarray
 
-```
+```json
 "blendaffinity":{
     "kind": "blendchunk",
     "params":{
@@ -190,7 +206,7 @@ save chunk to bigarray
 ```
 
 ### blend chunk to Google Cloud Storage
-```
+```json
 "blendsegmentation":{
     "kind": "blendchunk",
     "params":{
@@ -207,7 +223,7 @@ save chunk to bigarray
 
 ## omnification
 
-```
+```json
 "omnification":{
     "kind": "omnification",
     "params":{
@@ -226,8 +242,7 @@ save chunk to bigarray
 
 ## hypersquare
 
-```
-
+```json
 "hypersquare":{
     "kind": "hypersquare",
     "params":{
@@ -249,7 +264,7 @@ save chunk to bigarray
 
 ### multiscale
 
-```
+```json
 "MS":{
     "kind": "kaffe",
     "params":{
@@ -276,7 +291,7 @@ save chunk to bigarray
 ```
 
 ### multiscale filter
-```
+```json
 "MSF":{
     "kind": "kaffe",
     "params":{
@@ -304,7 +319,7 @@ save chunk to bigarray
 ## ZNNi
 
 ### multiscale
-```
+```json
 "znni":{
     "kind": "znni",
     "params":{
@@ -330,7 +345,7 @@ save chunk to bigarray
 
 ## watershed
 
-```
+```json
 "watershed":{
     "kind": "atomicseg",
     "params": {
@@ -355,7 +370,7 @@ save chunk to bigarray
 ```
 
 ## agglomeration
-```
+```json
 "agglomeration":{
     "kind":"agglomeration",
     "params":{
@@ -375,7 +390,7 @@ save chunk to bigarray
 # Manipulation
 
 ## downsample
-```
+```json
 "donwsample":{
     "kind": "downsample",
     "params":{
@@ -392,7 +407,7 @@ save chunk to bigarray
 
 ## crop
 
-```
+```json
 "cropImg":{
   "kind": "crop",
   "params": {
@@ -412,7 +427,7 @@ save chunk to bigarray
 use threshold to make a binary mask. The lower intensity voxels were masked as `true`.
 use **2D** connectivity analysis to detect the region sizes in each section.
 
-```
+```json
 "maskaff":{
     "kind": "maskaffinity",
     "params": {
@@ -430,7 +445,7 @@ use **2D** connectivity analysis to detect the region sizes in each section.
 
 ## remove data from dictchannel
 
-```
+```json
 "removeaff":{
     "kind": "remove",
     "params": {},
@@ -443,7 +458,7 @@ use **2D** connectivity analysis to detect the region sizes in each section.
 
 ## merge supervoxels by thresholding 
 thresholding the MST, and merge some supervoxels to get a plain segmentation
-```
+```json
 "merge":{
     "kind": "mergeseg",
     "params": {
