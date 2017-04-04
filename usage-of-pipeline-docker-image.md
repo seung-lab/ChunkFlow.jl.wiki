@@ -38,29 +38,6 @@ and then run pipeline
     sudo mount /dev/xvdb /tmp
     sudo mount /dev/xvdc /mnt
 
-### run docker in cpu instance
-should mount the `/usr/lib/` for omni
-    
-    docker run --net=host -i -t -v /tmp:/tmp -v /mnt:/mnt -v /usr/lib:/usr/lib 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.0.1 bash
-
-### run docker in gpu instance
-
-mount the instance storage to `/tmp`, which was mounted in `/mnt` in default.
-
-    nvidia-docker run --net=host -i -t -v /tmp:/tmp -v /mnt:/mnt 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.2.3 bash
-
-
-#### user_data of normal cpu instances
-
-```
-#!/bin/bash
-
-# in spot instance, it is xvdca and xvdcb
-#mkfs -t ext4 /dev/xvdca
-#mount /dev/xvdca /tmp
-
-nvidia-docker run --net=host -i -v /tmp:/tmp 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.4.0 bash -c 'source /root/.bashrc  && julia -O3 --check-bounds=no --math-mode=fast -p 8 /root/.julia/v0.5/ChunkFlow/scripts/main.jl -w 8 -a pinky-inference'
-```
 
 #### user_data in cpu instances for segmentation
 ```
@@ -85,7 +62,7 @@ docker run --net=host -i 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:
 
 eval "$(aws ecr get-login)"
 
-docker run --net=host -i 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.4.0 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 8 ~/.julia/v0.5/ChunkFlow/scripts/main.jl -w 8 -a pinky-inference'
+nvidia-docker run --net=host -i 098703261575.dkr.ecr.us-east-1.amazonaws.com/chunkflow:v1.4.2 bash -c 'source /root/.bashrc  && export PYTHONPATH=$PYTHONPATH:/opt/caffe/python && export PYTHONPATH=$PYTHONPATH:/opt/kaffe/layers && export PYTHONPATH=$PYTHONPATH:/opt/kaffe && export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/caffe/build/lib && julia -O3 --check-bounds=no --math-mode=fast -p 2 ~/.julia/v0.5/ChunkFlow/scripts/main.jl -w 2 -a pinky-inference'
 ```
 
 #### user_data in p2.8xlarge instance
