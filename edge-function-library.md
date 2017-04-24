@@ -221,6 +221,22 @@ save chunk to bigarray
 }
 ```
 
+### cutout and save images
+normally used for checking the correctness across chunk boundaries
+
+```json
+"savepng":{
+    "kind": "savepng",
+    "params":{
+        "outputDir"   : "s3://neuroglancer/pinky40_v8/affinitymap-jnet/cutouts/"
+    },
+    "inputs": {
+        "chunk" : "aff"
+    },
+    "outputs": {}
+}
+```
+
 ## omnification
 
 ```json
