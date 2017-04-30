@@ -281,20 +281,20 @@ normally used for checking the correctness across chunk boundaries
 ### multiscale
 
 ```json
-"MS":{
+"ConvNetJNet":{
     "kind": "kaffe",
     "params":{
-        "kaffeDir": "/opt/kaffe",
-        "caffeModelFile": "/opt/kaffe/caffe.models/VD2D3D/MS/deploy.prototxt",
-        "caffeNetFile": "/opt/kaffe/experiments/pinky/MS/train_iter_80000.caffemodel.h5",
-        "outputPatchSize":    [128, 128,  16],
-        "scanParams": "None",
-        "preprocess": "rescale",
-        "deviceID": 0,
-        "isCropImg": true,
-        "cropMarginSize": [0,   0,    0],
-        "originOffset": [54, 54, 4],
-        "affWeight": 1
+        "kaffeDir"          : "/opt/kaffe",
+        "caffeModelFile"    : "s3://seunglab/pinky40_2/convnets/affinitymap/JNet/deploy.prototxt",
+        "caffeNetFile"      : "s3://seunglab/pinky40_2/convnets/affinitymap/JNet/train_iter_400000.caffemodel.h5",
+        "caffeNetFileMD5" : "dbd3be9c440ada66c1fae951038be13a",
+        "outputPatchSize"   :    [256, 256,  24],
+        "scanParams"        : "dict(stride=(0.5,0.5,0.5), blend='bump')",
+        "preprocess"        : "divideby",
+        "deviceID"          : 0,
+        "cropMarginSize"    : [32, 32, 4,0],
+        "originOffset"      : [32, 32, 4,0],
+        "affWeight"         : 1.0
     },
     "inputs": {
         "img": "img",
@@ -306,7 +306,7 @@ normally used for checking the correctness across chunk boundaries
 },
 ```
 
-### multiscale filter
+### JNet
 ```json
 "MSF":{
     "kind": "kaffe",
